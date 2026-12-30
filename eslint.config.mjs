@@ -1,5 +1,6 @@
 import globals from "globals";
 import pluginJs from "@eslint/js";
+import react from "eslint-plugin-react";
 
 const customGlobals = {
   ...globals.browser,
@@ -8,7 +9,21 @@ const customGlobals = {
 
 export default [
   {
-    languageOptions: { globals: customGlobals },
+    files: ["**/*.{js,jsx,mjs}"],
+    languageOptions: {
+      globals: customGlobals,
+      parserOptions: { ecmaFeatures: { jsx: true } },
+    },
   },
-  pluginJs.configs.recommended,
+  {
+    ...pluginJs.configs.recommended,
+    files: ["**/*.{js,jsx,mjs}"],
+    plugins: { react },
+    rules: {
+      ...react.configs.recommended.rules,
+      "react/prop-types": "off",
+      "react/react-in-jsx-scope": "off",
+    },
+    settings: { react: { version: "detect" } },
+  },
 ];
